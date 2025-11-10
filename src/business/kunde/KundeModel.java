@@ -76,7 +76,7 @@ public final class KundeModel {
 		this.kunde = kunde;
 		// Datenbank speichern
 		KundeDaoImplementation kundeDAO = new KundeDaoImplementation();
-		kundeDAO.add(kunde);
+		kundeDAO.addKunde(kunde);
 	}
 
 }

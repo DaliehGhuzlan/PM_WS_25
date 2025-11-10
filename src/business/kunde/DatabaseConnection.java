@@ -25,11 +25,13 @@ public class DatabaseConnection {
 		try {
 			System.out.println("Datenbankverbindung herstellen...");
 			
-			// Muss in eigenem Projekt unter Projects < Properties < Java Build Path < Libraries < Add Library
+			// Muss in eigenem Projekt unter Projects < Properties < Java Build Path < Libraries < Add External Jar
+			// Hinzugefügt werden
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			
 			this.connection = DriverManager.getConnection(url, user, pass);
 			System.out.println("Datenbankverbindung erfolgreich hergestellt!");
+			
 		} catch (ClassNotFoundException e) {
 			System.err.println("JDBC-Treiber nicht gefunden!");
 		} catch (SQLException e) {
