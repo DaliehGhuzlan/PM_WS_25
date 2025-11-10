@@ -34,6 +34,8 @@ class KundeDaoImplementationTest {
 	}
 
 	// Ueberpruefen ob tatsächlich der uebergebene Kunde hinzugefuegt wurde
+	// Aktuell wird nur unter der Hausnummer geschaut 
+	// ob Vornamen und Nachnamen übereinstimmen mit dem der zu speichenden Kunde
 	@Test
 	void testAddKundeErfolgreich() throws SQLException {
 
@@ -84,8 +86,8 @@ class KundeDaoImplementationTest {
 		assertThrows(SQLException.class, () -> kundeDAO.addKunde(kunde));
 	}
 	
-	// Testen ob es eine Dopplung gibt
-	// Hausnummer quasi schon besetzt ist!
+	// Testen ob es eine Dopplung gibt.
+	// quasi ob die Hausnummer schon besetzt ist.
 	@Test
 	void testAddKundeHausnummerDopplung() throws SQLException {
 		// Kunde1
