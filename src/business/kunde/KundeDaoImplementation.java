@@ -2,7 +2,7 @@ package business.kunde;
 
 import java.sql.*;
 
-/**
+/*
  * Data Access Object (DAO) für Kunden.
  * Beinhaltet alle Datenbankzugriffe für Kundenobjekte.
  */
@@ -11,6 +11,9 @@ public class KundeDaoImplementation implements KundenDAO{
 	static Connection con = DatabaseConnection.getInstance().getConnection();
 	PreparedStatement ps = null;
 	
+	// Aktuell funktionier das nur für JUnit Test
+	// Die Kundendaten von der GUI auslesen und
+	// entsprechend einen Kunden erzeugen ist noch nicht implementiert
 	@Override
 	public int addKunde(Kunde kunde) throws SQLException {
 		int hausnummer = kunde.getHausnummer();
@@ -29,7 +32,16 @@ public class KundeDaoImplementation implements KundenDAO{
 			throw new SQLException("Nachname darf nicht leer!");
 		}
 		
+		// Auf Dopplung pruefen
+		// Existiert bereits ein Kunde mit der uebergebende Hausnummer
+		ps = con.prepareStatement("SELECT * FROM Kunde WHERE Haus_Hausnr = ?");
+		ps.setInt(1, hausnummer);
+		ResultSet rs = ps.executeQuery();
+		if(rs.next()) {
+			throw new SQLException("Diese Hausnummer ist besetzt!"); 
+		}
 		
+		// Kunden Daten in die Datenbank schreiben, speichern!
 		try (PreparedStatement ps = con.prepareStatement(sql)) {
 		    ps.setInt(1, hausnummer);
 		    ps.setString(2, vorname);

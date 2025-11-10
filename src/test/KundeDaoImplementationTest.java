@@ -22,10 +22,6 @@ class KundeDaoImplementationTest {
 	// Datenbank Verbindung fürs Testen herstellen
 	static Connection con = DatabaseConnection.getInstance().getConnection();
 
-	static String url = "jdbc:mysql://sr-labor.ddns.net:3306/PM_Gruppe_C";
-	static String user = "PM_Gruppe_C";
-	static String pass = "123456789";
-
 	// Daten in Kunden Löschen nach jeden Test
 	@AfterEach void clearTable() throws SQLException{
 		con.createStatement().execute("DELETE FROM Kunde"); 
@@ -55,6 +51,7 @@ class KundeDaoImplementationTest {
 		kundeDAO.addKunde(kunde);
 
 		// Kunden mit der Hausnummer aus der Datenbank Kunden Tabelle aufgreifen
+		// Platzhalte ? mit Hausnummer ersetzen
 		PreparedStatement ps = con.prepareStatement("SELECT * FROM Kunde WHERE Haus_Hausnr = ?");
 		ps.setInt(1, hausNummer);
 		ResultSet rs = ps.executeQuery();
@@ -69,7 +66,7 @@ class KundeDaoImplementationTest {
 	}
 	
 	// Testen ob die KundenDaten, AKTUELL nur Vorname, Nachname
-	// Leer sind und es dann dementprechend einen SQLException auch "wirft"
+	// Leer sind und es dann dementprechend einen SQLException "wirft"
 	@Test
 	void testAddKundeLeereDaten() throws SQLException {
 		// TestVariablen
@@ -85,6 +82,36 @@ class KundeDaoImplementationTest {
 		KundeDaoImplementation kundeDAO = new KundeDaoImplementation();
 		
 		assertThrows(SQLException.class, () -> kundeDAO.addKunde(kunde));
+	}
+	
+	// Testen ob es eine Dopplung gibt
+	// Hausnummer quasi schon besetzt ist!
+	@Test
+	void testAddKundeHausnummerDopplung() throws SQLException {
+		// Kunde1
+		int hausNummer = 1;
+		String vorname = "Max";
+		String nachname = "Mustermann";
+		
+		Kunde kunde1 = new Kunde();
+		kunde1.setHausnummer(hausNummer);
+		kunde1.setVorname(vorname);
+		kunde1.setNachname(nachname);
+		
+		// Kunde2
+		int hausNummer2 = 1;
+		String vorname2 = "Erika";
+		String nachname2 = "Mustermann";
+		
+		Kunde kunde2 = new Kunde();
+		kunde2.setHausnummer(hausNummer2);
+		kunde2.setVorname(vorname2);
+		kunde2.setNachname(nachname2);
+		
+		KundeDaoImplementation kundeDAO = new KundeDaoImplementation();
+		kundeDAO.addKunde(kunde1);
+		
+		assertThrows(SQLException.class, () -> kundeDAO.addKunde(kunde2));
 	}
 
 }
