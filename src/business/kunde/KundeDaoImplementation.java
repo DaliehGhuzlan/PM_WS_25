@@ -9,10 +9,38 @@ import java.sql.*;
 public class KundeDaoImplementation implements KundenDAO{
 	
 	static Connection con = DatabaseConnection.getInstance().getConnection();
-
+	PreparedStatement ps = null;
+	
 	@Override
 	public int addKunde(Kunde kunde) throws SQLException {
-		System.out.println("Die Kunde hinzufügen Funktionalität muss noch implementiert werden!");
+		int hausnummer = kunde.getHausnummer();
+		String vorname = kunde.getVorname();
+		String nachname = kunde.getNachname();
+		String sql = "INSERT INTO Kunde (Haus_Hausnr, Vorname, Nachname, Telefon, email) VALUES (?, ?, ?, ?, ?)";
+		
+		// Überprüfen Daten Leer sind
+		if (hausnummer < 0) {
+			throw new SQLException("Hausnummer darf nicht leer!");
+		}
+		if (vorname.isEmpty()) {
+			throw new SQLException("Vorname darf nicht leer!");
+		}
+		if (nachname.isEmpty()) {
+			throw new SQLException("Nachname darf nicht leer!");
+		}
+		
+		
+		try (PreparedStatement ps = con.prepareStatement(sql)) {
+		    ps.setInt(1, hausnummer);
+		    ps.setString(2, vorname);
+		    ps.setString(3, nachname); // Nachname, die GUI muss noch erweitert werden
+		    ps.setNull(4, java.sql.Types.VARCHAR); // Telefon fehlt, die GUI muss noch erweitert werden
+		    ps.setNull(5, java.sql.Types.VARCHAR); // Email fehlt, die GUI muss noch erweitert werden
+
+		    ps.executeUpdate();
+		} catch (SQLException e) {
+		    e.printStackTrace();
+		}
 		return 0;
 	}
 }
